@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manjeet Singh — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1724; --muted:#9fb0c5; --accent:#66d9ff; --accent-2:#9cf08a; --txt:#eaf3fb;
+      --glass: rgba(255,255,255,0.04); --radius:18px;
+    }
+    [data-theme="light"]{
+      --bg:#f9fafb; --card:#ffffff; --txt:#111; --muted:#444; --accent:#2563eb; --accent-2:#4ade80; --glass:rgba(0,0,0,0.05);
+    }
+    [data-theme="beige"]{
+      --bg:#f5f0e6; --card:#ffffff; --txt:#2c2c2c; --muted:#6b5c4a; --accent:#d4a373; --accent-2:#f7c59f; --glass:rgba(0,0,0,0.06);
+    }
+
+    *{box-sizing:border-box;transition:background 0.3s,color 0.3s}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:var(--txt);background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+
+    .container{max-width:1100px;margin:36px auto;padding:20px}
+
+    .theme-toggle{position:fixed;top:16px;right:16px;display:flex;gap:8px;z-index:50}
+    .theme-toggle button{padding:6px 10px;border:none;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;background:var(--glass);color:var(--txt)}
+    .theme-toggle button:hover{background:var(--accent);color:#fff}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:center}
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}}
+
+    .card{background:var(--card);border-radius:var(--radius);padding:22px;border:1px solid var(--glass);box-shadow:0 12px 40px rgba(3,8,15,0.2)}
+
+    .intro h1{font-size:36px;margin:0 0 6px;letter-spacing:-0.4px}
+    .intro .role{color:var(--muted);margin:6px 0 12px}
+    .pill{background:var(--glass);padding:8px 12px;border-radius:999px;font-size:13px;color:var(--muted);display:inline-flex;gap:8px;align-items:center}
+
+    .cta{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.06);font-weight:600;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:none}
+
+    .avatar{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+    .avatar .photo{width:120px;height:120px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#042226;font-size:22px}
+    .avatar h3{margin:0;font-size:18px}
+    .avatar p{margin:0;color:var(--muted);font-size:13px}
+    .socials{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);font-size:13px}
+
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:22px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+
+    h2{margin:0 0 12px;font-size:18px}
+    p.lead{color:var(--muted);margin:0 0 10px}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{background:var(--glass);padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);font-weight:600}
+
+    .progress{margin-top:10px}
+    .progress .row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;color:var(--muted)}
+    .bar{height:10px;background:rgba(255,255,255,0.1);border-radius:999px;overflow:hidden}
+    .bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+    .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:600px){.projects-grid{grid-template-columns:1fr}}
+    .proj{background:var(--glass);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .proj h4{margin:0 0 6px}
+    .proj p{margin:0;color:var(--muted);font-size:14px}
+
+    .side .card + .card{margin-top:16px}
+    .timeline .item{padding:12px;border-radius:12px;background:var(--glass);margin-bottom:10px}
+    .timeline .item .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:6px}
+
+    footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="theme-toggle">
+    <button onclick="setTheme('dark')">🌙 Dark</button>
+    <button onclick="setTheme('light')">☀️ Light</button>
+    <button onclick="setTheme('beige')">🤎 Beige</button>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="card intro">
+        <span class="pill">IT Student • Frontend Learner</span>
+        <h1>Manjeet Singh</h1>
+        <div class="role">2nd year, 3rd semester — Information Technology, RTU</div>
+        <p class="lead">I build clean and user-friendly web interfaces using <strong>HTML</strong> and <strong>CSS</strong>. Comfortable with <strong>C</strong>, learning <strong>C++</strong>, and moving into JavaScript, React and backend development.</p>
+        <div class="pill">Student Ambassador • Edge3 (RTU)</div>
+        <div class="pill">Intern @ Xpert Coders Pvt Ltd (15 days, 2025)</div>
+        <div class="cta">
+          <a class="btn primary" href="mailto:manjeetsinghcharan1444@gmail.com">Email Me</a>
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn" href="https://www.linkedin.com/in/manjeet-singh-kaviya" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="card avatar">
+        <div class="photo">MS</div>
+        <h3>Manjeet Singh</h3>
+        <p class="muted">IT Student • RTU</p>
+        <div class="socials">
+          <a href="https://github.com/manjeetsinghcharan" target="_blank">🐙 GitHub</a>
+          <a href="https://www.linkedin.com/in/manjeet-singh-kaviya" target="_blank">🔗 LinkedIn</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <div>
+        <div class="card">
+          <h2>About</h2>
+          <p class="lead">I’m an IT undergraduate focused on frontend development and programming fundamentals. I enjoy solving problems with code and designing interfaces that are easy to use and look great.</p>
+          <p class="muted">Strong communication skills, leadership experience, and hands-on internship exposure. I’m actively building small projects to improve my JavaScript and React skills.</p>
+
+          <h2 id="projects">Projects</h2>
+          <div class="projects-grid">
+            <div class="proj">
+              <h4>Learning Portfolio Website</h4>
+              <p>A personal portfolio showcasing my journey, skills, and experiences. Built with HTML & CSS and prepared to add JS/React features.</p>
+            </div>
+            <div class="proj">
+              <h4>Practice Codes</h4>
+              <p>Collection of small practice projects and snippets while learning HTML, CSS, and C language — planning to convert some to interactive JS versions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h2>Skills</h2>
+          <div class="skills">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">C</span>
+            <span class="chip">C++ (learning)</span>
+            <span class="chip">JavaScript (learning)</span>
+            <span class="chip">Frontend Basics</span>
+            <span class="chip">Communication</span>
+          </div>
+          <div class="progress">
+            <div class="row"><div>HTML/CSS</div><div>80%</div></div>
+            <div class="bar"><span style="width:80%"></span></div>
+            <div class="row"><div>C</div><div>70%</div></div>
+            <div class="bar"><span style="width:70%"></span></div>
+            <div class="row"><div>C++</div><div>35%</div></div>
+            <div class="bar"><span style="width:35%"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="card timeline">
+          <h2>Experience</h2>
+          <div class="item">
+            <div class="meta"><span>Student Ambassador — Edge3</span><span>RTU</span></div>
+            <div class="muted">Represented campus events and helped coordinate technical activities.</div>
+          </div>
+          <div class="item">
+            <div class="meta"><span>Intern — Xpert Coders Pvt Ltd</span><span>2025</span></div>
+            <div class="muted">Short internship giving industry exposure and teamwork experience.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Contact</h2>
+          <p><a href="mailto:manjeetsinghcharan1444@gmail.com">✉️ Email</a></p>
+          <p><a href="https://www.linkedin.com/in/manjeet-singh-kaviya" target="_blank">🔗 LinkedIn</a></p>
+          <p><a href="https://github.com/manjeetsinghcharan" target="_blank">🐙 GitHub</a></p>
+        </div>
+
+        <div class="card">
+          <h2>Education</h2>
+          <p><strong>Rajasthan Technical University (RTU)</strong></p>
+          <p class="muted">B.Tech — Information Technology<br>2nd year, 3rd semester</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Manjeet Singh • Built with curiosity
+    </footer>
+  </div>
+
+  <script>
+    function setTheme(theme){
+      document.body.setAttribute('data-theme',theme);
+      localStorage.setItem('theme',theme);
+    }
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme){document.body.setAttribute('data-theme',savedTheme);}
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
